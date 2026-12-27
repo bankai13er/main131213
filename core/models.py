@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 
 # Create your models here.
@@ -34,3 +35,4 @@ class Message(models.Model):
 
     def clean(self) -> None:
         if self.start_time >= self.end_time:
+            raise ValidationError("Start time must be before end time.")
